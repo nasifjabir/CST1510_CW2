@@ -43,3 +43,9 @@ right.subheader(f"Average {value} per {category}")
 right.bar_chart(df.groupby(category)[value].mean())
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
+from app_model.stats import CovidStats
+
+stats = CovidStats(df)
+st.subheader("Summary")
+st.metric("Total cases", f"{stats.total('cases'):,}")
+st.write(f"Country with the most cases: {stats.top_country('cases')}")
